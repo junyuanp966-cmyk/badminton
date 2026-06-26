@@ -1,0 +1,254 @@
+/* 组件默认样式隔离，app.wxss 的关键帧不可见，需在组件内重新定义 */
+@keyframes sweep {
+  0% {
+    transform: translateX(-120%) rotate(8deg);
+  }
+  100% {
+    transform: translateX(220%) rotate(8deg);
+  }
+}
+@keyframes burstRing {
+  0% {
+    transform: scale(0.3);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* 组件宿主节点必须有尺寸，否则内部 width:100% 解析为 0，整卡不显示。
+   作为父级 flex 列的子项，flex:1 让卡片填满可用高度（随屏幕自适应、不滚动）。 */
+:host {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+.flip-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 2000rpx;
+}
+
+.flip-inner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 28rpx;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* ---------- 卡背 ---------- */
+.back {
+  background: radial-gradient(120% 120% at 50% 0%, #16203c, #0a0e1a);
+  border: 2rpx solid rgba(202, 162, 74, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.back-inner-border {
+  position: absolute;
+  top: 14rpx;
+  right: 14rpx;
+  bottom: 14rpx;
+  left: 14rpx;
+  border: 2rpx solid rgba(202, 162, 74, 0.3);
+  border-radius: 20rpx;
+}
+.back-emblem {
+  position: relative;
+  width: 150rpx;
+  height: 150rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hex-outline {
+  position: absolute;
+  width: 150rpx;
+  height: 150rpx;
+  background: linear-gradient(135deg, #2dd4df, #7c5cff);
+  clip-path: polygon(50% 4%, 93% 27%, 93% 73%, 50% 96%, 7% 73%, 7% 27%);
+}
+.hex-core {
+  position: absolute;
+  width: 108rpx;
+  height: 108rpx;
+  background: #0a0e1a;
+  clip-path: polygon(50% 4%, 93% 27%, 93% 73%, 50% 96%, 7% 73%, 7% 27%);
+}
+.sweep {
+  position: absolute;
+  top: -50%;
+  left: 0;
+  width: 38%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.16),
+    transparent
+  );
+  animation: sweep 2.6s ease-in-out infinite;
+}
+
+/* ---------- 卡正面 ---------- */
+.front {
+  transform: rotateY(180deg);
+  background: #0d1424;
+  border-width: 2rpx;
+  border-style: solid;
+  display: flex;
+  flex-direction: column;
+}
+
+.ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12rpx 24rpx;
+}
+.ribbon-rarity {
+  font-size: 22rpx;
+  font-weight: 900;
+  letter-spacing: 3rpx;
+  color: #0a0e1a;
+}
+.ribbon-cat {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: rgba(10, 14, 26, 0.8);
+}
+
+.emblem-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 28rpx 0;
+}
+.emblem-frame {
+  position: relative;
+  width: 172rpx;
+  height: 172rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.emblem-hex {
+  position: absolute;
+  width: 172rpx;
+  height: 172rpx;
+}
+.emblem-img {
+  position: relative;
+  width: 96rpx;
+  height: 96rpx;
+}
+.card-name {
+  margin-top: 16rpx;
+  font-size: 44rpx;
+  font-weight: 900;
+  text-align: center;
+  line-height: 1.15;
+}
+.card-flavor {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  font-style: italic;
+  color: #8a97b8;
+  text-align: center;
+}
+
+.body {
+  flex: 1;
+  padding: 18rpx 28rpx 0;
+}
+.effect {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 500;
+  line-height: 1.55;
+  color: #eaf2ff;
+}
+.ruling {
+  margin-top: 16rpx;
+  padding: 12rpx 18rpx;
+  border-radius: 14rpx;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 22rpx;
+  line-height: 1.5;
+  color: #8a97b8;
+}
+.ruling-label {
+  font-weight: 700;
+  color: #b9c2d6;
+}
+.safety {
+  margin-top: 12rpx;
+  padding: 12rpx 18rpx;
+  border-radius: 14rpx;
+  background: rgba(248, 113, 113, 0.1);
+  font-size: 22rpx;
+  line-height: 1.5;
+  color: #fca5a5;
+}
+
+.tags {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 20rpx 22rpx;
+}
+.tag {
+  padding: 6rpx 14rpx;
+  border-radius: 10rpx;
+  font-size: 21rpx;
+  font-weight: 700;
+}
+.tag-muted {
+  color: #8a97b8;
+  background: rgba(255, 255, 255, 0.05);
+}
+.tag-target {
+  margin-left: auto;
+  font-size: 21rpx;
+  font-weight: 700;
+  color: #2dd4df;
+}
+
+/* ---------- 翻开光环 ---------- */
+.burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 180rpx;
+  height: 180rpx;
+  margin: -90rpx 0 0 -90rpx;
+  border-width: 3rpx;
+  border-style: solid;
+  border-radius: 50%;
+  animation: burstRing 0.7s ease-out 1 forwards;
+  pointer-events: none;
+}

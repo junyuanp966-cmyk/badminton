@@ -1,0 +1,58 @@
+<view class="flip-wrap" bindtap="onTap">
+  <view class="flip-inner {{revealed ? 'is-flipped' : ''}}">
+    <!-- 卡背 -->
+    <view class="face back">
+      <view class="back-inner-border"></view>
+      <view class="back-emblem">
+        <view class="hex-outline"></view>
+        <view class="hex-core"></view>
+      </view>
+      <view class="sweep"></view>
+    </view>
+
+    <!-- 卡正面 -->
+    <view
+      wx:if="{{d}}"
+      class="face front"
+      style="border-color:{{d.rarityColor}};box-shadow:0 0 22rpx {{d.rarityGlow}},inset 0 0 26rpx rgba(0,0,0,0.6)"
+    >
+      <!-- 稀有度色条 -->
+      <view class="ribbon" style="background:{{d.ribbonBg}}">
+        <text class="ribbon-rarity">{{d.rarityLabel}}</text>
+        <text class="ribbon-cat">{{d.catEmoji}} {{d.catLabel}}</text>
+      </view>
+
+      <!-- 中央徽标 -->
+      <view class="emblem-block">
+        <view class="emblem-frame" style="filter:drop-shadow(0 0 8rpx {{d.rarityGlow}})">
+          <image class="emblem-hex" src="{{d.hexFrame}}" mode="aspectFit"></image>
+          <image class="emblem-img" src="{{d.emblem}}" mode="aspectFit"></image>
+        </view>
+        <text class="card-name" style="color:{{d.rarityColor}}">{{d.name}}</text>
+        <text wx:if="{{d.flavor}}" class="card-flavor">{{d.flavor}}</text>
+      </view>
+
+      <!-- 效果 -->
+      <view class="body">
+        <text class="effect">{{d.effect}}</text>
+        <view class="ruling">
+          <text class="ruling-label">判定：</text>
+          <text>{{d.ruling}}</text>
+        </view>
+        <view wx:if="{{d.safety}}" class="safety">
+          <text>⚠️ {{d.safety}}</text>
+        </view>
+      </view>
+
+      <!-- 底部标签 -->
+      <view class="tags">
+        <text class="tag" style="color:{{d.intensityColor}};background:{{d.intensityBg}}">强度 · {{d.intensityLabel}}</text>
+        <text class="tag tag-muted">{{d.doublesText}}</text>
+        <text class="tag-target">限制强方</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 翻开瞬间的稀有度光环 -->
+  <view wx:if="{{revealed && d}}" class="burst" style="border-color:{{d.ring}}"></view>
+</view>

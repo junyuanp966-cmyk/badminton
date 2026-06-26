@@ -1,0 +1,88 @@
+/* 全局样式（深色海克斯主题） */
+page {
+  background: #0a0e1a;
+  color: #eaf2ff;
+  font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  min-height: 100vh;
+}
+
+view,
+text,
+image,
+button {
+  box-sizing: border-box;
+}
+
+/* 通用按钮重置 */
+.btn-reset {
+  margin: 0;
+  padding: 0;
+  border: none;
+  line-height: normal;
+  background: transparent;
+}
+.btn-reset::after {
+  border: none;
+}
+
+/* 主操作按钮（青紫渐变） */
+.cta {
+  width: 100%;
+  border-radius: 32rpx;
+  padding: 30rpx 0;
+  font-size: 36rpx;
+  font-weight: 900;
+  letter-spacing: 2rpx;
+  color: #06121a;
+  background: linear-gradient(135deg, #2dd4df, #7c5cff);
+  box-shadow: 0 16rpx 48rpx rgba(45, 212, 223, 0.35);
+}
+.cta-active {
+  transform: scale(0.97);
+}
+
+/* 卡背流光扫过 */
+@keyframes sweep {
+  0% {
+    transform: translateX(-120%) rotate(8deg);
+  }
+  100% {
+    transform: translateX(220%) rotate(8deg);
+  }
+}
+
+/* 背景光带漂移 */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate3d(0, -22rpx, 0);
+    opacity: 0.85;
+  }
+}
+
+/* 稀有度光环爆发 */
+@keyframes burstRing {
+  0% {
+    transform: scale(0.3);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* logo 轻浮动 */
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-10rpx) rotate(-3deg);
+  }
+}

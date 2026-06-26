@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "hexcard": "/components/hexcard/hexcard"
+  },
+  "navigationBarTitleText": "抽卡"
+}

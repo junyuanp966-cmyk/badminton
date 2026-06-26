@@ -1,0 +1,192 @@
+<view class="page">
+  <scroll-view scroll-y class="scroll" enhanced show-scrollbar="{{false}}">
+    <view class="inner">
+      <!-- Tab 切换 -->
+      <view class="tabs">
+        <view class="tab {{activeTab === 'schedule' ? 'tab-on' : ''}}" data-tab="schedule" bindtap="switchTab">赛程</view>
+        <view class="tab {{activeTab === 'ranking' ? 'tab-on' : ''}}" data-tab="ranking" bindtap="switchTab">排名</view>
+      </view>
+
+      <block wx:if="{{activeTab === 'schedule'}}">
+      <!-- 1 输入 -->
+      <view class="section">
+        <view class="sec-head">
+          <text class="sec-title">① 粘贴报名名单</text>
+          <view class="mini-actions">
+            <text class="mini-btn" bindtap="fillSample">示例</text>
+            <text class="mini-btn" bindtap="clearText">清空</text>
+          </view>
+        </view>
+        <textarea
+          class="ta"
+          value="{{text}}"
+          bindinput="onInputText"
+          placeholder="{{samplePlaceholder}}"
+          placeholder-class="ta-ph"
+          auto-height
+          maxlength="-1"
+        ></textarea>
+        <button class="btn-reset parse-btn" hover-class="cta-active" bindtap="doParse">解析名单</button>
+      </view>
+
+      <!-- 2 选手 -->
+      <view class="section">
+        <view class="sec-head">
+          <text class="sec-title">② 选手 · {{players.length}} 人</text>
+          <text wx:if="{{players.length}}" class="sec-hint">点 ✕ 删除</text>
+        </view>
+
+        <!-- 直接加人 -->
+        <view class="add-row">
+          <input
+            class="add-name"
+            value="{{newName}}"
+            bindinput="onNewName"
+            confirm-type="done"
+            bindconfirm="addPlayer"
+            placeholder="输入名字"
+            placeholder-class="ta-ph"
+          />
+          <input
+            class="add-lv"
+            type="digit"
+            value="{{newLevel}}"
+            bindinput="onNewLevel"
+            placeholder="等级(选填)"
+            placeholder-class="ta-ph"
+          />
+          <view class="add-btn" hover-class="cta-active" bindtap="addPlayer">添加</view>
+        </view>
+
+        <view wx:if="{{players.length}}" class="chips">
+          <view wx:for="{{players}}" wx:key="id" class="chip">
+            <text wx:if="{{item.level}}" class="chip-lv">{{item.level}}</text>
+            <text class="chip-name">{{item.name}}</text>
+            <text class="chip-x" data-id="{{item.id}}" catchtap="removePlayer">✕</text>
+          </view>
+        </view>
+        <view wx:else class="empty-hint">还没有选手，粘贴名单解析，或在上方直接添加</view>
+      </view>
+
+      <!-- 3 设置 -->
+      <view wx:if="{{players.length}}" class="section">
+        <view class="sec-head"><text class="sec-title">③ 设置</text></view>
+        <view class="ctrl-row">
+          <text class="ctrl-title">比赛局数</text>
+          <view class="stepper">
+            <text class="step-btn" bindtap="decMatch">−</text>
+            <text class="step-val">{{matchCount}}</text>
+            <text class="step-btn" bindtap="incMatch">+</text>
+          </view>
+        </view>
+        <view class="hint-line">满配每人 4 场 · 当前每人约 {{perPerson}} 场</view>
+
+        <view class="ctrl-row" bindtap="toggleBalance">
+          <view class="ctrl-text">
+            <view class="ctrl-title">实力配平</view>
+            <view class="ctrl-desc">强弱搭配，两队尽量势均力敌</view>
+          </view>
+          <view class="toggle {{balance ? 'toggle-on' : ''}}"><view class="toggle-dot"></view></view>
+        </view>
+
+        <view class="ctrl-row" bindtap="toggleParallel">
+          <view class="ctrl-text">
+            <view class="ctrl-title">双场地并行</view>
+            <view class="ctrl-desc">相邻两局换人，可两块场地同时开赛</view>
+          </view>
+          <view class="toggle {{parallel ? 'toggle-on' : ''}}"><view class="toggle-dot"></view></view>
+        </view>
+
+        <button class="btn-reset cta gen-btn" hover-class="cta-active" bindtap="generate">
+          {{schedule.length ? '🔄 重新分配' : '⚡ 开始分配'}}
+        </button>
+      </view>
+
+      <!-- 赛程表 -->
+      <view wx:if="{{rows.length}}" class="section">
+        <view class="sec-head">
+          <text class="sec-title">赛程表 · {{rows.length}} 局</text>
+          <text class="mini-btn" bindtap="clearSchedule">清空</text>
+        </view>
+
+        <view wx:for="{{rows}}" wx:key="index" class="match">
+          <view class="match-no">
+            <text class="no-text">第 {{item.no}} 局</text>
+            <text wx:if="{{item.court}}" class="court court-{{item.court}}">场地 {{item.court}}</text>
+          </view>
+
+          <view class="team {{item.aWin ? 'team-win' : ''}} {{item.done && !item.aWin && !item.draw ? 'team-lose' : ''}}">
+            <view class="team-names">
+              <text>{{item.aNames[0]}}</text>
+              <text class="dot">·</text>
+              <text>{{item.aNames[1]}}</text>
+            </view>
+            <input
+              class="score"
+              type="number"
+              value="{{item.aScore}}"
+              data-i="{{item.index}}"
+              data-side="a"
+              bindinput="onScore"
+              placeholder="—"
+            />
+          </view>
+
+          <view class="vs-mid">VS</view>
+
+          <view class="team {{item.bWin ? 'team-win' : ''}} {{item.done && !item.bWin && !item.draw ? 'team-lose' : ''}}">
+            <view class="team-names">
+              <text>{{item.bNames[0]}}</text>
+              <text class="dot">·</text>
+              <text>{{item.bNames[1]}}</text>
+            </view>
+            <input
+              class="score"
+              type="number"
+              value="{{item.bScore}}"
+              data-i="{{item.index}}"
+              data-side="b"
+              bindinput="onScore"
+              placeholder="—"
+            />
+          </view>
+        </view>
+      </view>
+
+      </block>
+
+      <!-- 排名 -->
+      <view wx:if="{{activeTab === 'ranking'}}" class="section">
+        <view class="sec-head">
+          <text class="sec-title">排名 · {{players.length}} 人</text>
+          <text class="sec-hint">胜场 → 总得分</text>
+        </view>
+
+        <view wx:if="{{rankReady}}">
+          <view class="rank-head">
+            <text class="rh-rank">#</text>
+            <text class="rh-name">选手</text>
+            <text class="rh-num">胜</text>
+            <text class="rh-num">负</text>
+            <text class="rh-num">总分</text>
+          </view>
+          <view
+            wx:for="{{ranking}}"
+            wx:key="id"
+            class="rank-row {{item.rank <= 3 ? 'rank-top' : ''}}"
+          >
+            <text class="rk-rank">{{item.medal ? item.medal : item.rank}}</text>
+            <text class="rk-name">{{item.name}}</text>
+            <text class="rk-num rk-win">{{item.wins}}</text>
+            <text class="rk-num rk-lose">{{item.losses}}</text>
+            <text class="rk-num">{{item.pf}}</text>
+          </view>
+        </view>
+        <view wx:else class="empty-hint">还没有比分。去「赛程」里录入比分，这里会自动排名。</view>
+      </view>
+
+      <view class="foot-link" bindtap="goDraw">想给弱方加 buff？去抽个海克斯 →</view>
+      <view class="foot-pad"></view>
+    </view>
+  </scroll-view>
+</view>

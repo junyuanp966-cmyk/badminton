@@ -1,0 +1,82 @@
+<view class="page">
+  <!-- 背景氛围 -->
+  <view class="bg-glow bg-glow-1"></view>
+  <view class="bg-glow bg-glow-2"></view>
+  <view class="bg-glow bg-glow-3"></view>
+
+  <!-- 角落小猫 logo -->
+  <view class="cat-logo">
+    <image class="cat-img" src="/assets/home-cat.png" mode="aspectFit"></image>
+  </view>
+
+  <!-- 设置入口 -->
+  <view class="gear" bindtap="openSettings">⚙️</view>
+
+  <!-- 主体 -->
+  <view class="main">
+    <view class="title">海克斯抽卡 🏸</view>
+
+    <view class="count-label">抽几张</view>
+    <view class="count-row">
+      <view
+        wx:for="{{counts}}"
+        wx:key="*this"
+        class="count-cell {{item === count ? 'count-active' : ''}}"
+        data-c="{{item}}"
+        bindtap="selectCount"
+      >{{item}}</view>
+    </view>
+  </view>
+
+  <!-- CTA -->
+  <view class="footer">
+    <button class="btn-reset cta" hover-class="cta-active" bindtap="onStart">开始抽卡</button>
+    <button class="btn-reset cta-secondary" hover-class="cta-active" bindtap="goRotation">🏸 多人转 · 比赛排表</button>
+  </view>
+
+  <!-- 设置抽屉 -->
+  <view wx:if="{{showSettings}}" class="mask" bindtap="closeSettings">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-head">
+        <text class="sheet-title">设置</text>
+        <text class="sheet-close" bindtap="closeSettings">✕</text>
+      </view>
+      <view class="row" bindtap="toggleSafe">
+        <view class="row-text">
+          <view class="row-title">安全模式</view>
+          <view class="row-desc">过滤高强度 / 高风险卡</view>
+        </view>
+        <view class="toggle {{settings.safeMode ? 'toggle-on' : ''}}">
+          <view class="toggle-dot"></view>
+        </view>
+      </view>
+      <view class="row" bindtap="toggleDoubles">
+        <view class="row-text">
+          <view class="row-title">双打模式</view>
+          <view class="row-desc">仅保留适用双打的卡</view>
+        </view>
+        <view class="toggle {{settings.doublesMode ? 'toggle-on' : ''}}">
+          <view class="toggle-dot"></view>
+        </view>
+      </view>
+      <view class="pool-tip">当前可抽牌库：{{poolSize}} 张</view>
+    </view>
+  </view>
+
+  <!-- 免责弹窗 -->
+  <view wx:if="{{showDisclaimer}}" class="mask mask-center">
+    <view class="dialog">
+      <view class="dialog-title">玩之前，先说好 🤝</view>
+      <view class="dialog-list">
+        <view class="dialog-li">· 卡片只负责公平随机决定规则，执行靠双方自觉（君子协定）。</view>
+        <view class="dialog-li">· 所有限制都作用于强势方，弱势方是抽卡受益方。</view>
+        <view class="dialog-li">· 部分卡有体力或平衡要求，请量力而行、充分热身，不适随时停止。</view>
+        <view class="dialog-li">· 想更稳妥可在设置中开启「安全模式」过滤高风险卡。</view>
+      </view>
+      <view class="dialog-btns">
+        <button class="btn-reset dialog-btn dialog-cancel" bindtap="cancelDisclaimer">再想想</button>
+        <button class="btn-reset dialog-btn dialog-ok" bindtap="acceptDisclaimer">明白了，开抽</button>
+      </view>
+    </view>
+  </view>
+</view>

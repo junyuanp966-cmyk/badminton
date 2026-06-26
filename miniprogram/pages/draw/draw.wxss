@@ -1,0 +1,140 @@
+.page {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 16rpx 0 calc(20rpx + env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+
+.bg-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120rpx);
+  z-index: 0;
+}
+.bg-glow-1 {
+  left: -120rpx;
+  top: 80rpx;
+  width: 360rpx;
+  height: 360rpx;
+  background: #2dd4df;
+  opacity: 0.3;
+}
+.bg-glow-2 {
+  right: -120rpx;
+  bottom: 120rpx;
+  width: 400rpx;
+  height: 400rpx;
+  background: #7c5cff;
+  opacity: 0.26;
+}
+
+.topbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40rpx;
+}
+.home-btn,
+.top-spacer {
+  width: 72rpx;
+  height: 72rpx;
+}
+.home-btn {
+  line-height: 72rpx;
+  text-align: center;
+  font-size: 32rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+}
+.top-info {
+  font-size: 22rpx;
+  font-weight: 700;
+  letter-spacing: 3rpx;
+  color: #8a97b8;
+}
+
+.hint {
+  z-index: 1;
+  margin-top: 20rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #2dd4df;
+}
+
+.deck {
+  z-index: 1;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  margin-top: 12rpx;
+}
+.slide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.card-wrap {
+  width: 540rpx;
+  height: 100%;
+  max-height: 920rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.reroll-area {
+  height: 64rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+.reroll {
+  margin-top: 16rpx;
+  padding: 12rpx 26rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #8a97b8;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.dots {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14rpx;
+  margin-top: 8rpx;
+}
+.dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  transition: all 0.2s;
+}
+.dot-active {
+  width: 36rpx;
+  border-radius: 8rpx;
+  background: #2dd4df;
+}
+
+.footer {
+  z-index: 1;
+  margin-top: auto;
+  padding: 24rpx 48rpx 0;
+}
+.reveal-all {
+  width: 100%;
+  border-radius: 32rpx;
+  padding: 28rpx 0;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #8a97b8;
+  background: transparent;
+  border: 2rpx solid rgba(255, 255, 255, 0.1);
+}

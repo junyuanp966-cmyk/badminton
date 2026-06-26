@@ -1,0 +1,14 @@
+{
+  "pages": ["pages/home/home", "pages/draw/draw", "pages/rotation/rotation"],
+  "window": {
+    "navigationBarBackgroundColor": "#0A0E1A",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "海克斯抽卡",
+    "backgroundColor": "#0A0E1A",
+    "backgroundTextStyle": "dark",
+    "disableScroll": true
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

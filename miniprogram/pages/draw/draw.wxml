@@ -1,0 +1,71 @@
+<view class="page">
+  <view class="bg-glow bg-glow-1"></view>
+  <view class="bg-glow bg-glow-2"></view>
+
+  <!-- 顶部 -->
+  <view class="topbar">
+    <view class="home-btn" bindtap="goHome">🏠</view>
+    <view class="top-info">
+      <block wx:if="{{multi}}">{{active + 1}} / {{cards.length}} · 限制强方</block>
+      <block wx:else>限制强方</block>
+    </view>
+    <view class="top-spacer"></view>
+  </view>
+
+  <!-- 提示 -->
+  <view wx:if="{{!allRevealed}}" class="hint">
+    {{multi ? '左右滑动 · 点击翻开海克斯' : '点击卡牌翻开你的海克斯'}}
+  </view>
+
+  <!-- 卡片轮播 -->
+  <swiper
+    class="deck"
+    current="{{active}}"
+    bindchange="onSwiperChange"
+    previous-margin="48rpx"
+    next-margin="48rpx"
+  >
+    <swiper-item wx:for="{{cards}}" wx:key="id" class="slide">
+      <view class="card-wrap">
+        <hexcard
+          card="{{item}}"
+          revealed="{{revealed[index]}}"
+          data-index="{{index}}"
+          bindreveal="onReveal"
+        ></hexcard>
+        <view class="reroll-area">
+          <view
+            wx:if="{{revealed[index]}}"
+            class="reroll"
+            data-index="{{index}}"
+            bindtap="reroll"
+          >↻ 换一张</view>
+        </view>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 页码圆点 -->
+  <view wx:if="{{multi}}" class="dots">
+    <view
+      wx:for="{{cards}}"
+      wx:key="id"
+      class="dot {{index === active ? 'dot-active' : ''}}"
+    ></view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="footer">
+    <button
+      wx:if="{{!allRevealed}}"
+      class="btn-reset reveal-all"
+      bindtap="revealAll"
+    >全部翻开</button>
+    <button
+      wx:else
+      class="btn-reset cta"
+      hover-class="cta-active"
+      bindtap="drawAgain"
+    >↻ 再抽一局</button>
+  </view>
+</view>
